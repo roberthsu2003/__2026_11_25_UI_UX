@@ -1,260 +1,271 @@
 ---
-name: 編輯雜誌風 (Editorial Magazine Style)
+version: alpha
+name: 草地小誌祭 Zine & Picnic
+description: 以手繪拼貼小誌美學打造的戶外獨立出版市集活動頁，結合暖米牛皮紙、炭黑墨線、螢光筆標記與彩色紙膠帶，呈現翻閱手作刊物般的溫暖草地氛圍。
+
 colors:
-  surface: '#faf8f5'
-  surface-dim: '#e2ddd5'
-  surface-bright: '#faf8f5'
-  surface-container-lowest: '#faf8f5'
-  surface-container-low: '#f3efea'
-  surface-container: '#f3efea'
-  surface-container-high: '#e2ddd5'
-  surface-container-highest: '#e2ddd5'
-  on-surface: '#141413'
-  on-surface-variant: '#575551'
-  inverse-surface: '#141413'
-  inverse-on-surface: '#faf8f5'
-  outline: '#8c8881'
-  outline-variant: '#e2ddd5'
-  surface-tint: '#c83e2b'
-  primary: '#c83e2b'
-  on-primary: '#faf8f5'
-  primary-container: '#141413'
-  on-primary-container: '#faf8f5'
-  inverse-primary: '#faf8f5'
-  secondary: '#2c4a3e'
-  on-secondary: '#faf8f5'
-  secondary-container: '#f3efea'
-  on-secondary-container: '#2c4a3e'
-  tertiary: '#575551'
-  on-tertiary: '#faf8f5'
-  tertiary-container: '#f3efea'
-  on-tertiary-container: '#575551'
-  error: '#c83e2b'
-  on-error: '#faf8f5'
-  error-container: '#f3efea'
-  on-error-container: '#c83e2b'
-  background: '#faf8f5'
-  on-background: '#141413'
-  surface-variant: '#f3efea'
-  color-bg-paper: '#FAF8F5'
-  color-bg-surface: '#F3EFEA'
-  color-bg-ink: '#141413'
-  color-ink-primary: '#141413'
-  color-ink-secondary: '#575551'
-  color-ink-muted: '#8C8881'
-  color-ink-inverse: '#FAF8F5'
-  color-accent-primary: '#C83E2B'
-  color-accent-secondary: '#2C4A3E'
-  color-border-subtle: '#E2DDD5'
-  color-border-strong: '#141413'
+  primary: "#2D6A4F"
+  primary-hover: "#1F4D39"
+  on-primary: "#FBF5E9"
+  secondary: "#B83B2A"
+  accent: "#FDE047"
+  on-accent: "#1C1917"
+  surface: "#FBF5E9"
+  surface-alt: "#F3E9D2"
+  surface-card: "#FFFDF7"
+  text: "#1C1917"
+  text-muted: "#57534E"
+  border: "#1C1917"
+  border-subtle: "#D6CBB8"
+  tape-coral: "rgba(244, 114, 102, 0.72)"
+  tape-mint: "rgba(110, 198, 165, 0.72)"
+  tape-sky: "rgba(125, 185, 222, 0.72)"
+  danger: "#B91C1C"
+
 typography:
   display:
-    fontFamily: Noto Serif TC
-    fontSize: 56px
-    fontWeight: '500'
-    lineHeight: 60px
-    letterSpacing: -0.025em
-  headline-lg:
-    fontFamily: Noto Serif TC
-    fontSize: 44px
-    fontWeight: '500'
-    lineHeight: 50px
-    letterSpacing: -0.02em
-  headline-md:
-    fontFamily: Noto Serif TC
-    fontSize: 32px
-    fontWeight: '500'
-    lineHeight: 40px
-    letterSpacing: -0.015em
-  headline-sm:
-    fontFamily: Noto Serif TC
+    fontFamily: "'Klee One', 'Zen Maru Gothic', sans-serif"
+    fontSize: 52px
+    fontWeight: 600
+    lineHeight: 1.25
+  headline:
+    fontFamily: "'Klee One', 'Zen Maru Gothic', sans-serif"
+    fontSize: 34px
+    fontWeight: 600
+    lineHeight: 1.3
+  title:
+    fontFamily: "'Klee One', 'Zen Maru Gothic', sans-serif"
     fontSize: 22px
-    fontWeight: '600'
-    lineHeight: 30px
-    letterSpacing: -0.01em
-  title-md:
-    fontFamily: Noto Serif TC
-    fontSize: 19px
-    fontWeight: '600'
-    lineHeight: 28px
-    letterSpacing: 0em
-  body-lg:
-    fontFamily: Source Serif 4
-    fontSize: 17px
-    fontWeight: '400'
-    lineHeight: 30px
-    letterSpacing: 0.01em
-  body-md:
-    fontFamily: Noto Sans TC
-    fontSize: 17px
-    fontWeight: '400'
-    lineHeight: 29px
-    letterSpacing: 0.01em
-  body-sm:
-    fontFamily: Noto Sans TC
-    fontSize: 13px
-    fontWeight: '400'
-    lineHeight: 20px
-    letterSpacing: 0.02em
-  label-md:
-    fontFamily: JetBrains Mono
-    fontSize: 13px
-    fontWeight: '500'
-    lineHeight: 18px
-    letterSpacing: 0.1em
-  label-sm:
-    fontFamily: JetBrains Mono
-    fontSize: 12px
-    fontWeight: '600'
-    lineHeight: 16px
-    letterSpacing: 0.12em
+    fontWeight: 600
+    lineHeight: 1.4
+  body:
+    fontFamily: "'Noto Sans TC', sans-serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.75
+  label:
+    fontFamily: "'Noto Sans TC', sans-serif"
+    fontSize: 15px
+    fontWeight: 700
+    lineHeight: 1.4
+
 rounded:
-  sm: 0rem
-  DEFAULT: 0rem
-  md: 0rem
-  lg: 0rem
-  xl: 0rem
-  full: 0rem
+  sm: 4px
+  md: 8px
+  lg: 12px
+  full: 999px
+
 spacing:
-  gutter: 1.5rem
-  gutter-mobile: 1rem
-  margin: 3rem
-  margin-mobile: 1.25rem
-  margin-desktop: 3rem
-  section: 6rem
-  section-mobile: 4rem
-  space-xs: 0.5rem
-  space-sm: 1rem
-  space-md: 1.5rem
-  space-lg: 2rem
-  space-xl: 3rem
-  space-2xl: 4rem
+  xs: 4px
+  sm: 8px
+  md: 16px
+  lg: 24px
+  xl: 48px
+  section: 88px
+
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    padding: 14px
+    height: 48px
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+    textColor: "{colors.on-primary}"
+  button-secondary:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    padding: 14px
+    height: 48px
+  button-secondary-hover:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+  highlight-badge:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: 4px
+  tag-accent:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.label}"
+    rounded: "{rounded.full}"
+    padding: 6px
+  card:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.sm}"
+    padding: 24px
+  card-meta:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.text-muted}"
+    typography: "{typography.label}"
+  washi-tape-coral:
+    backgroundColor: "{colors.tape-coral}"
+    width: 96px
+    height: 26px
+  washi-tape-mint:
+    backgroundColor: "{colors.tape-mint}"
+    width: 96px
+    height: 26px
+  washi-tape-sky:
+    backgroundColor: "{colors.tape-sky}"
+    width: 96px
+    height: 26px
+  section-alt:
+    backgroundColor: "{colors.surface-alt}"
+    textColor: "{colors.text}"
+  input:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.sm}"
+    height: 48px
+  input-error:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.danger}"
+  divider:
+    backgroundColor: "{colors.border}"
+    height: 2px
+  page:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    typography: "{typography.body}"
 ---
 
-## 品牌與風格 (Brand & Style)
+# 草地小誌祭 Zine & Picnic 設計規範
 
-本設計系統定義了「編輯雜誌風（Editorial Magazine Style）」數位產品與網頁的設計規範，專為設計師、前端工程師及 AI Coding Agent 打造。風格融合 **Editorial（編輯雜誌風）**、**High-Contrast Serif（高對比襯線體）**、**Grid & Rule Lines（網格與細分隔線）**、**Generous Negative Space（大量呼吸感留白）** 與 **Print-inspired Typography（印刷級排版層次）**，參考標竿包含 *Kinfolk*、*Monocle*、*The New Yorker* 與 *Readymag Editorial Showcase*。
+## Overview
 
-核心設計原則：
-- **文字即視覺主體（Typography as Architecture）**：頁面不依賴裝飾性插畫或炫麗漸層，而是透過字體粗細、斜體節奏、字距（Tracking）與行高（Leading）建立視覺權威與美感。
-- **線條與留白取代陰影（Hairline Rules over Shadows）**：完全捨棄 `box-shadow` 與大圓角卡片，改用 `1px solid` 細分隔線（Rule Lines）與充裕留白來劃分內容層級。
-- **非對稱但嚴謹的欄位網格（Asymmetric Precision）**：在 12 欄網格基礎上，運用 4:8、5:7 或跨欄標題與留白偏移（Offset），營造紙本雜誌翻頁般的視覺律動。
-- **溫潤紙張與克制用色（Tactile Warmth & Restraint）**：以帶有微暖色調的紙張白為基底，搭配深墨黑文字與極低比例的編輯強調色（佔比 `< 5%`），讓攝影影像與長文閱讀成為焦點。
+- **風格**：手繪拼貼雜誌風（Zine & Scrapbook 美學）。像是在秋日晴朗的華山大草原野餐墊上，翻開一本由獨立插畫家手工裝訂、貼滿紙膠帶與螢光筆重點的孔版印刷（Risograph）活動小誌。整體充滿手工溫度與親切的紙本觸感，絕非冰冷工整的企業科技網頁。
+- **目標對象**：喜歡獨立出版、插畫貼紙、手作網版印刷、手繪創作與假日草地野餐的大學生與文創愛好者。
+- **核心頁面架構**（對應 `PRD.md`）：
+  1. **塗鴉感導覽列（Header）**：左側「草地小誌祭 ✎」、右側「出攤名單／手繪小教室／野餐地圖」與「免費登記逛展」按鈕。
+  2. **主視覺區（Hero）**：主標語「帶一塊野餐墊，把喜歡的小誌帶回家」、副標語「80 位獨立創作者、手作網版印刷體驗、草地吉他彈唱，這個週末在華山大草原見！」，搭配雙行動按鈕。
+  3. **三大市集角落**：三張頂部貼上半透明彩色紙膠帶、輕微不對稱旋轉的剪貼卡片（獨立小誌交換角、隨手網版印刷攤、草地塗鴉接力牆）。
+  4. **活動資訊與頁尾（Footer）**：呈現時間地點（`2026.11.14–15 11:00–17:30｜台北華山中央藝文公園`）、聯絡信箱（`hi@zine-picnic.example`）與「草地小誌祭籌備小組 手工整理 © 2026」。
+- **最重要的行動**：引導訪客點擊「免費登記逛展」或「創作者攤位報名」。
 
-## 色彩規範 (Colors)
+## Colors
 
-編輯雜誌風強調印刷油墨與紙張的質感對比，避免使用純白（`#FFFFFF`）與純黑（`#000000`）造成螢幕刺眼，並嚴格限制強調色的使用面積（佔比 `< 5%`）：
+- **surface（`#FBF5E9`）**：全站主背景，呈現暖米牛皮紙底色；可搭配極細微紙張纖維感，禁止使用冰冷純白或漸層背景。
+- **surface-alt（`#F3E9D2`）**：深一階再生牛皮紙色，用於頁尾（Footer）或區塊交替底色，與 `surface` 形成柔和的紙張分層。
+- **surface-card（`#FFFDF7`）**：暖象牙剪貼紙色，專門用於三大市集角落卡片與次要按鈕底色，避免使用 `#FFFFFF` 造成刺眼與科技感。
+- **text / border（`#1C1917`）**：手繪炭黑墨色，同時作為主要文字、元件主框線（`2px solid #1C1917`）與紙本硬陰影的統一墨色。
+- **text-muted（`#57534E`）**：暖炭灰，用於副標語輔助資訊、活動時間地點、卡片註記與頁尾版權文字。
+- **primary（`#2D6A4F`）／ primary-hover（`#1F4D39`）**：草地墨綠，僅用於最高優先級的主要行動按鈕（「免費登記逛展」）與重要互動連結，搭配 `on-primary（#FBF5E9）` 確保高對比度。
+- **accent（`#FDE047`）**：螢光筆黃，專門作為主視覺大標語與區塊標題後方的「半歪斜螢光筆高亮底塊」，以及次要按鈕 hover 填色，不可大面積鋪滿整個區塊背景。
+- **secondary（`#B83B2A`）**：孔版朱紅，僅作為活動日期印章標籤（`tag-accent`）或少量點綴重點使用，一個畫面最多出現 1–2 處。
+- **tape-coral／tape-mint／tape-sky**：半透明彩色紙膠帶三色（珊瑚粉 `rgba(244, 114, 102, 0.72)`、薄荷綠 `rgba(110, 198, 165, 0.72)`、晴空藍 `rgba(125, 185, 222, 0.72)`），專用於三大市集角落卡片頂部中央的 Washi Tape 裝飾條。
 
-- **主背景（紙張暖白） `--color-bg-paper` (`#FAF8F5`)**：全站預設底色（Warm Alabaster），模擬高級銅版／道林紙張。
-- **次級背景（淺米灰） `--color-bg-surface` (`#F3EFEA`)**：專題區塊、側欄、引言底色或表格偶數列。
-- **深色反轉區塊 `--color-bg-ink` (`#141413`)**：頁尾（Footer）、特別專題（Feature Spread）深色背景。
-- **主要文字（深墨黑） `--color-ink-primary` (`#141413`)**：主標題、長文內文（對比度 > 15:1）。
-- **次要文字（暖炭灰） `--color-ink-secondary` (`#575551`)**：導言（Deck）、摘要、作者簡介。
-- **輔助資訊（石板灰） `--color-ink-muted` (`#8C8881`)**：圖說（Caption）、發布日期、閱讀時間、刊號。
-- **主強調色（朱砂紅） `--color-accent-primary` (`#C83E2B`)**：眉標（Kicker）、關鍵連結、首字放大或點狀標記。
-- **替代強調色（深松綠） `--color-accent-secondary` (`#2C4A3E`)**：次要分類標籤、深度專欄或按鈕 Hover 狀態。
-- **細分隔線（淺灰褐） `--color-border-subtle` (`#E2DDD5`)**：欄位間距線、文章列表底線、表格隔線。
-- **強分隔線（深墨線） `--color-border-strong` (`#141413`)**：報頭雙線（Double Rule）、區塊頂部結構線。
+## Typography
 
-```css
-:root {
-  --color-bg-paper: #FAF8F5;
-  --color-bg-surface: #F3EFEA;
-  --color-bg-ink: #141413;
-  --color-ink-primary: #141413;
-  --color-ink-secondary: #575551;
-  --color-ink-muted: #8C8881;
-  --color-ink-inverse: #FAF8F5;
-  --color-accent-primary: #C83E2B;
-  --color-accent-secondary: #2C4A3E;
-  --color-border-subtle: #E2DDD5;
-  --color-border-strong: #141413;
-}
+- **字型搭配**：
+  - **標題字型（Display / Headline / Title）**：優先使用 **Klee One**（`wght: 400, 600`），筆畫帶有鋼筆與鉛筆手寫的溫度感；若特定標題需要更飽滿圓潤的粗體視覺，可改用 **Zen Maru Gothic**（`wght: 700`）作為替代或備援字型。
+  - **內文與介面標籤（Body / Label）**：使用 **Noto Sans TC**（`wght: 400, 500, 700`），確保繁體中文長句、活動時間地點與按鈕文字在任何尺寸皆清晰易讀。
+- **Google Fonts CDN**：
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 ```
 
-## 字體排版 (Typography)
+- **響應式字級調整**：
+  - 桌機版：`display` 52px、`headline` 34px、`title` 22px、`body` 16px、`label` 15px。
+  - 手機版（`< 768px`）：`display` 調整為 34px、`headline` 調整為 26px、`title` 調整為 20px，`body` 維持 16px（行高 1.75）確保閱讀舒適度。
+- **排版細節**：標題文字適當加入 `letter-spacing: 0.04em`，避免螢光筆底塊與文字過於緊貼。
 
-建立「**高對比襯線標題 + 高易讀性內文 + 等寬／大寫元資訊**」的三層字體架構：
+## Layout
 
-- **展示與標題字體（Display & Headings）**：英文 `'Playfair Display'`, `'Instrument Serif'`, Georgia, serif；繁體中文 `'Noto Serif TC'`, `'Songti TC'`, `'PMingLiU'`, serif。
-  - **Display（封面大標）**：`clamp(2.75rem, 6vw, 5.5rem)`，字重 `400`/`500`，行高 `1.05`，字距 `-0.025em`。
-  - **H1（文章主標題）**：`clamp(2rem, 4vw, 3.25rem)`，字重 `500`，行高 `1.15`，字距 `-0.02em`。
-  - **H2（專欄／次標題）**：`clamp(1.5rem, 2.5vw, 2.125rem)`，字重 `500`，行高 `1.25`，字距 `-0.015em`。
-  - **H3（卡片／小節標題）**：`1.25rem`–`1.375rem`，字重 `600`，行高 `1.35`，字距 `-0.01em`。
-- **內文與長文閱讀（Body Copy）**：介面與短篇採用 `'Inter'`, `'Noto Sans TC'`, sans-serif；長篇深度專題採用 `'Source Serif 4'`, `'Noto Serif TC'`, serif。
-  - **Deck / Lead（導言）**：`1.125rem`–`1.25rem`，字重 `400`，行高 `1.6`。
-  - **Body（內文）**：`1.0625rem`（`17px`），字重 `400`，行高 `1.75`（中文建議 `1.8`），字距 `0.01em`，最佳閱讀行寬限制在 `max-width: 65ch`（約 `640px`–`680px`）。
-- **眉標、編號與註腳（Kicker / Metadata / Captions）**：`'JetBrains Mono'`, `'IBM Plex Mono'`, monospace。
-  - **Kicker / Eyebrow（眉標）**：`0.75rem`（`12px`），字重 `600`，行高 `1.2`，字距 `0.12em`（全大寫如 `ESSAY · NO. 14`）。
-  - **Caption / Meta（圖說）**：`0.8125rem`（`13px`），字重 `400`，行高 `1.5`，字距 `0.02em`。
+- **頁面寬度與留白**：
+  - 桌機內容最大寬度 `1120px`（近似實體獨立刊物跨頁比例），置中對齊；手機版左右留白固定 `20px`。
+  - 區塊上下間距桌機為 `88px`（`spacing.section`），手機為 `56px`，讓暖米牛皮紙底色保有充足的留白呼吸感。
+- **各區塊版面配置**：
+  - **塗鴉感導覽列（Header）**：單列彈性排布，左側放置品牌名稱「草地小誌祭 ✎」，右側排列三個文字連結與「免費登記逛展」主按鈕；手機版收納文字連結並保留品牌名稱與主按鈕（或手繪三條線漢堡選單）。
+  - **主視覺區（Hero）**：採用略帶不對稱感的拼貼編排（主標語與雙按鈕居左或微偏左，搭配少量手繪 SVG 星星與波浪底線留白裝飾），避免呆板僵硬的置中企業 Banner。
+  - **三大市集角落**：桌機為 3 欄網格（`grid-template-columns: repeat(3, 1fr)`，`gap: 32px`），預留足夠間距避免微傾斜卡片邊角互撞；平板為 2 欄；手機為 1 欄垂直堆疊（上下間距 `36px`，上方保留紙膠帶突出空間 `padding-top: 20px`）。
+  - **活動資訊與頁尾（Footer）**：以 `2px dashed #1C1917`（或手繪波浪分隔線）與上方內容區隔，採 `surface-alt` 滿版底色，內部以簡潔兩欄（桌機）或單欄（手機）呈現時間地點、聯絡信箱與手工整理版權宣告。
 
-```css
-/* 首字放大範例 */
-.editorial-dropcap::first-letter {
-  font-family: var(--font-serif);
-  float: left;
-  font-size: 3.75rem;
-  line-height: 0.85;
-  padding-right: 0.6rem;
-  padding-top: 0.25rem;
-  color: var(--color-accent-primary);
-}
+## Elevation & Depth
 
-/* 雜誌引言 Pull Quote */
-.editorial-pullquote {
-  font-family: var(--font-serif);
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-  font-style: italic;
-  line-height: 1.4;
-  color: var(--color-ink-primary);
-  border-top: 1px solid var(--color-border-strong);
-  border-bottom: 1px solid var(--color-border-subtle);
-  padding: 1.75rem 0;
-  margin: 2.5rem 0;
-}
-```
+- **無模糊漸層陰影**：不使用科技感的大範圍柔和模糊陰影（如 `box-shadow: 0 12px 32px rgba(0,0,0,0.1)`），改以實體紙張疊放與孔版錯位印製的**實色硬陰影（Hard Offset Shadow）**搭配手繪墨線建立層次：
+  - **基準框線**：所有卡片、按鈕與輸入框一律使用 `2px solid #1C1917` 炭黑墨線。
+  - **剪貼卡片層次**：`box-shadow: 4px 4px 0 #1C1917`，表現剪貼紙卡貼在牛皮紙上的厚實邊緣。
+  - **互動按鈕層次**：`box-shadow: 3px 3px 0 #1C1917`，強化可點擊的實體印章／貼紙手感。
+  - **紙膠帶浮貼層次**：Washi Tape 位於卡片上方 `z-index: 2`（`position: absolute; top: -13px; left: 50%`），略微超出卡片頂部邊緣，以半透明色彩疊透出底下的墨線與紙色，不加厚重陰影。
 
-## 佈局與間距 (Layout & Spacing)
+## Shapes
 
-- **響應式網格架構**：
-  - 版心最大寬度：`1360px`（大型雜誌展示頁面）或 `1200px`（標準專題站）。
-  - 桌機版（`>= 1024px`）：`12` 欄 CSS Grid，`gap: 24px`（或 `32px`），左右頁面留白（Page Margin）至少 `48px`。
-  - 平板版（`768px` – `1023px`）：`8` 欄 CSS Grid，`gap: 20px`，左右留白 `32px`。
-  - 手機版（`< 768px`）：`4` 欄 CSS Grid，`gap: 16px`，左右留白 `20px`。
-- **經典雜誌欄位比例**：封面複合排版（`7 + 5` 或 `5 + 7` 搭配垂直 `1px` 分隔線）、報刊多欄列表（`4 + 4 + 4` 或 `6 + 3 + 3`）、長文閱讀頁面（`2 + 7 + 3` 含 Sticky Metadata 與 Sidenotes）。
-- **暴露式網格線與間距規範（8px 基準）**：區隔大章節優先使用水平 `1px solid var(--color-border-subtle)`；章節垂直間距桌機版 `96px`–`128px`（`6rem`–`8rem`），手機版 `64px`；元素間距採用 `8px` 倍數（`8px`, `16px`, `24px`, `32px`, `48px`, `64px`）。
+- **元件圓角**：
+  - 剪貼卡片與表單輸入框使用極小圓角 `rounded.sm（4px）` 或近直角裁紙邊緣，呈現手工裁剪紙片的俐落感。
+  - 按鈕使用 `rounded.md（8px）`，兼具手繪親切感與清楚的點擊邊界。
+  - 印章式分類標籤使用膠囊形 `rounded.full（999px）`。
+- **標題螢光筆黃底塊**：
+  - 使用偽元素 `::before` 或行內包裝層放置於標題文字後方（`z-index: -1`），背景為 `#FDE047`，套用半歪斜變形 `transform: rotate(-1.2deg) skewX(-6deg)`，高度約佔文字下方 45%–60%，呈現用寬頭螢光筆隨手畫過重點的視覺效果。
+- **卡片微不對稱旋轉（嚴格維持 ±2 度內）**：
+  - 第 1 張卡片（獨立小誌交換角）：`transform: rotate(-2deg)`
+  - 第 2 張卡片（隨手網版印刷攤）：`transform: rotate(1.5deg)`
+  - 第 3 張卡片（草地塗鴉接力牆）：`transform: rotate(-1deg)`
+  - 手機版可等比收斂至 `-1deg / 1deg / -0.5deg`，確保小螢幕閱讀依然平穩舒適。
+- **紙膠帶裝飾條（Washi Tape）**：
+  - 尺寸 `96px × 26px`，置於卡片頂部正中央上方，各自微調角度（約 `-2.5deg`、`2deg`、`-1.5deg`），左右兩端可透過 CSS `clip-path` 或輕微鋸齒 SVG 表現手撕紙膠帶邊緣。
+- **手繪感 SVG 點綴**：
+  - 少量使用單色炭黑（`stroke="#1C1917"`, `stroke-width="2"`, `stroke-linecap="round"`, `fill="none"`）的手繪波浪底線（置於導覽列 hover 或重點詞彙下方）與手繪五角星／閃爍塗鴉（點綴在 Hero 標題側邊或區塊標題旁）。
 
-## 高度與深度 (Elevation & Depth)
+## Motion & Micro-interaction
 
-完全拒絕數位擬物陰影與懸浮卡片效果，改以印刷結構線與紙張色階建立秩序：
-- **線條取代陰影（Hairline Rules over Shadows）**：所有元件強制 `box-shadow: none`，改用 `1px solid #E2DDD5`（細分隔線）與 `1px solid #141413`（強分隔線）劃分層級。
-- **紙張色調區分**：以 `#FAF8F5` 暖白紙張為基底，專題與側欄使用 `#F3EFEA` 淺米灰，頁尾與特刊反轉區塊使用 `#141413` 深墨黑。
-- **動效與互動準則**：統一緩動曲線 `cubic-bezier(0.22, 1, 0.36, 1)`，微互動 `200ms`–`300ms`、進場 `500ms`–`700ms`。卡片 Hover 僅允許圖片在固定框（`overflow: hidden`）內微幅放大 `transform: scale(1.02)` 與標題細線變化，嚴禁整張卡片向上彈跳（禁止 `translateY(-8px)` 搭配浮起陰影）。
+- **按鈕按壓回饋（印章手感）**：
+  - Hover 時按鈕向右下位移 `translate(2px, 2px)`，硬陰影由 `3px 3px 0 #1C1917` 縮減為 `1px 1px 0 #1C1917`，過渡時間 `150ms ease-out`，模擬按下實體橡皮印章的手感。
+  - 次要按鈕 hover 時背景由 `surface-card（#FFFDF7）` 轉為螢光筆黃 `accent（#FDE047）`。
+- **剪貼卡片互動**：
+  - 滑鼠移至傾斜卡片時，以 `200ms ease-out` 輕微回正至 `rotate(0deg) translateY(-4px)`，硬陰影微擴至 `6px 6px 0 #1C1917`，方便閱讀文字並呈現拿起小卡片端詳的親切互動。
+- **動效克制原則**：
+  - 不使用連續循環的晃動、彈跳、閃爍或科技感視差滾動動畫。
+  - 全面支援 `@media (prefers-reduced-motion: reduce)`，在系統開啟減少動態時停用位移動畫。
 
-## 形狀規範 (Shapes)
+## Voice & Content Strategy
 
-採用絕對幾何與紙本裁切（Guillotine-cut Print）的銳利直角語言：
-- **全面零圓角（`0px` / `border-radius: 0`）**：所有 UI 元件（按鈕、圖片容器、文章卡片、輸入欄位、標籤）一律維持 `0px` 直角。
-- **絕對禁止（Anti-Patterns）**：禁止使用 `rounded-xl`、`rounded-2xl`、膠囊按鈕（Pill）或濃重 `box-shadow`；禁止純白 `#FFFFFF` 底色搭配高飽和霓虹漸層；禁止在圖片上直接疊加大量膠囊標籤或重度暗角遮罩。
+- **語氣個性**：像認識已久的獨立插畫家朋友，坐在華山草地的野餐墊上熱情招呼你來翻翻剛印好的新書——自然、真誠、帶著手作溫度與一點俏皮感。
+- **文案風格**：
+  - 使用具體生活畫面（如「帶一塊野餐墊」、「3 分鐘把圖案印在自己的帆布袋上」、「超大卷牛皮紙與彩色麥克筆」、「手工整理」）。
+  - 行動呼籲直白友善：「免費登記逛展」、「創作者攤位報名」。
+- **禁止用語**：不使用電商促銷口吻（如「限時秒殺」、「最後倒數」、「立即搶購」），也不使用生硬的商業科技行話（如「一站式生態系」、「賦能創作者」）。
 
-## 元件規範 (Components)
+## Components
 
-### 導覽列 (Masthead / Navigation)
-- 採用報刊報頭（Masthead）設計：頂部可設極細資訊列（刊號 `ISSUE NO. 04`、日期、訂閱連結），主導覽列採「左側分類連結 — 中央襯線刊名（Logo）— 右側搜尋／關於」三段式結構。
-- 底部以「雙線（Double Rule）」或 `1px solid #141413` 實線結束，無背景陰影。
+- **塗鴉感導覽列（Header）**：
+  - 底色採用 `page`（`surface: #FBF5E9`），底部加上 `divider`（`2px solid` 或 `2px dashed #1C1917`）分隔。
+  - 左側「草地小誌祭 ✎」使用 `typography.title`，右側連結「出攤名單、手繪小教室、野餐地圖」hover 時於文字下方顯示手繪感 SVG 波浪底線，最右側配置 `button-primary`（「免費登記逛展」）。
+- **螢光筆標題區塊（Hero & Section Titles）**：
+  - 主視覺主標語使用 `typography.display`，區塊標題使用 `typography.headline`，關鍵詞後方墊入 `highlight-badge`（`#FDE047`）半歪斜螢光筆底塊，側邊點綴 1–2 個手繪炭黑 SVG 星星塗鴉。
+- **主要按鈕（「免費登記逛展」）** → `button-primary`、`button-primary-hover`
+  - 搭配 `2px solid #1C1917` 框線與 `3px 3px 0 #1C1917` 硬陰影；每個主要視窗焦點維持一顆最醒目的主按鈕。
+- **次要按鈕（「創作者攤位報名」）** → `button-secondary`、`button-secondary-hover`
+  - 暖象牙底色 `#FFFDF7` 配 `2px solid #1C1917` 墨線與硬陰影，hover 轉為螢光筆黃 `#FDE047`。
+- **三大市集角落剪貼卡片** → `card`、`card-meta`、`washi-tape-coral`、`washi-tape-mint`、`washi-tape-sky`
+  - **卡片 1｜獨立小誌交換角**：整體旋轉 `-2deg`，頂部中央貼上 `washi-tape-coral` 珊瑚粉紙膠帶。
+  - **卡片 2｜隨手網版印刷攤**：整體旋轉 `1.5deg`，頂部中央貼上 `washi-tape-mint` 薄荷綠紙膠帶。
+  - **卡片 3｜草地塗鴉接力牆**：整體旋轉 `-1deg`，頂部中央貼上 `washi-tape-sky` 晴空藍紙膠帶。
+  - 每張卡片皆具 `2px solid #1C1917` 框線與 `4px 4px 0 #1C1917` 硬陰影，標題用 `typography.title`，內文用 `typography.body`。
+- **活動登記表單與頁尾** → `input`、`input-error`、`section-alt`、`divider`
+  - 表單欄位採 `2px solid #1C1917` 框線，錯誤狀態改為 `danger（#B91C1C）` 並以手繪小提醒呈現；頁尾採用 `section-alt（#F3E9D2）` 呈現時間地點、信箱與版權宣告。
 
-### 主視覺區塊 (Editorial Hero)
-- 禁止「全螢幕背景圖 + 置中白字 + 膠囊按鈕」。採「上下分離式」或「左右分割式（7:5 或 5:7）」——上方或側欄為襯線大標題與導言（Deck），搭配高解析度攝影圖與圖片外部的署名（Byline）及圖說。
+## Do's and Don'ts
 
-### 文章卡片 (Article Teaser / Card)
-- **邊角與陰影**：必須為 `border-radius: 0px` 與 `box-shadow: none`。
-- **嚴格排序**：1. 攝影圖片（無圓角，封面 `16:10`/`3:2`、專欄 `4:5`/`3:4`、縮圖 `1:1`，下方 `8px–12px` 放置 `13px` 圖說如 `Fig. 01 — ...`）→ 2. 眉標（Kicker，如 `DESIGN · 8 MIN READ`）→ 3. 襯線標題（2–3 行內）→ 4. 簡短導言（最多 2 行，使用 `#575551`）→ 5. 作者與日期（Byline）。
-- **分隔處理**：水平排列卡片之間以垂直 `1px solid #E2DDD5` 細線隔開。
+- **Do**：全站統一維持暖米牛皮紙底色（`#FBF5E9`）、手繪炭黑墨線（`2px solid #1C1917`）與實色硬陰影，營造真實的紙本拼貼與獨立小誌觸感。
+- **Do**：三大市集角落卡片嚴格套用 `-2deg`、`1.5deg`、`-1deg` 的微不對稱旋轉，並在頂部中央搭配三色半透明紙膠帶，hover 時柔和回正方便閱讀。
+- **Do**：標題後方的螢光筆黃（`#FDE047`）底塊與手繪 SVG 波浪線／星星保持點綴節制，讓文字主次分明且保有紙面呼吸空間。
+- **Do**：載入 Google Fonts 的 `Klee One`（或 `Zen Maru Gothic 700`）與 `Noto Sans TC`，確保繁體中文手寫標題與清楚內文的層次對比。
+- **Don't**：千萬不要設計成工整對稱、制式無聊的科技公司或 SaaS 產品網頁（嚴禁毛玻璃 Glassmorphism、柔和發光陰影、霓虹漸層與冷色科技藍紫）。
+- **Don't**：不要使用冰冷的純白（`#FFFFFF`）或任何漸層色作為頁面或卡片背景。
+- **Don't**：卡片旋轉角度絕對不可超過 `±2deg`，以免破壞排版平衡或讓內文歪斜難以閱讀。
+- **Don't**：不要以大量系統彩色 emoji 取代手繪炭黑 SVG 塗鴉（僅保留 `PRD.md` 指定品牌字樣「草地小誌祭 ✎」中的鉛筆符號）。
 
-### 按鈕與互動連結 (Buttons & Links)
-- **主按鈕 (Primary CTA)**：方角（`border-radius: 0`）、實心深墨黑底 `#141413` 配暖白字 `#FAF8F5`，字體採全大寫寬字距（`0.75rem`, `letter-spacing: 0.1em`）。
-- **次按鈕 (Ghost / Outline)**：透明底、`1px solid #141413` 外框、方角。Hover 時平滑反轉為深墨黑底白字。
-- **行內文字連結 (Editorial Link)**：底部 `1px solid` 底線，`text-underline-offset: 3px`，Hover 時轉為朱砂紅 `#C83E2B`。
+## Changelog
 
-### 表單輸入欄位 (Input Fields & Controls)
-- 矩形方角輸入框（`border-radius: 0`），背景 `#FAF8F5`，邊框 `1px solid #E2DDD5`，Focus 時轉為 `1px solid #141413`，無外發光光暈。
+- v1.0（2026-12-02）：依據 `2026_11_30/PRD.md` 與 `DESIGN_template.md` 建立「草地小誌祭 Zine & Picnic」手繪拼貼雜誌風（Zine Collage）第一版設計規範。
