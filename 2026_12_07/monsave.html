@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonSave 怪獸存錢筒 — 遊戲化每日記帳與儲蓄任務</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B5CE6',
+        'primary-hover': '#4848D1',
+        'on-primary': '#FFFFFF',
+        'accent': '#DB2777',
+        'accent-soft': '#FDE68A',
+        'surface': '#EEF2FF',
+        'surface-alt': '#E0E7FF',
+        'surface-card': '#FFFFFF',
+        'surface-card-yellow': '#FEF3C7',
+        'surface-card-pink': '#FCE7F3',
+        'text': '#2E2A4A',
+        'text-muted': '#5E5A7A',
+        'border': '#FFFFFF',
+        'border-soft': '#C7D2FE',
+        'danger': '#D81C45',
+      },
+      borderRadius: {
+        'sm': '16px',
+        'md': '24px',
+        'lg': '30px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '48px',
+        'section': '88px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['52px', { lineHeight: '1.2', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '40px', fontWeight: '800' }],
+        'headline': ['34px', { lineHeight: '1.3', fontWeight: '800' }],
+        'headline-mobile': ['26px', { lineHeight: '32px', fontWeight: '800' }],
+        'title': ['22px', { lineHeight: '1.35', fontWeight: '800' }],
+        'body': ['17px', { lineHeight: '1.7', fontWeight: '500' }],
+        'body-sm': ['15px', { lineHeight: '24px', fontWeight: '500' }],
+        'label': ['15px', { lineHeight: '1.35', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'squish-hover': '220ms',
+        'squish-active': '100ms',
+        'float-idle': '4000ms',
+      },
+      transitionDelay: {
+        'squish-hover': '0ms',
+        'squish-active': '0ms',
+        'float-idle': '0ms',
+      },
+      transitionTimingFunction: {
+        'squish-hover': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'squish-active': 'ease-out',
+        'float-idle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Noto+Sans+TC:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+<style>
+.material-symbols-rounded {
+display: inline-block;
+width: 1em;
+height: 1em;
+line-height: 1 !important;
+box-sizing: content-box;
+overflow: hidden;
+white-space: nowrap;
+direction: ltr;
+vertical-align: middle;
+}
+body {
+font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+}
+.tabular-nums {
+font-variant-numeric: tabular-nums;
+}
+.clay-card-white {
+border: 3px solid rgba(255, 255, 255, 0.92);
+box-shadow: 0 18px 36px -8px rgba(91, 92, 230, 0.16), inset 6px 6px 14px rgba(255, 255, 255, 0.95), inset -8px -10px 18px rgba(165, 180, 252, 0.35);
+}
+.clay-card-yellow {
+border: 3px solid rgba(255, 255, 255, 0.88);
+box-shadow: 0 18px 36px -8px rgba(217, 119, 6, 0.16), inset 6px 6px 14px rgba(255, 255, 255, 0.9), inset -8px -10px 18px rgba(245, 158, 11, 0.28);
+}
+.clay-card-pink {
+border: 3px solid rgba(255, 255, 255, 0.88);
+box-shadow: 0 18px 36px -8px rgba(219, 39, 119, 0.15), inset 6px 6px 14px rgba(255, 255, 255, 0.9), inset -8px -10px 18px rgba(244, 114, 182, 0.28);
+}
+.clay-btn-primary {
+border: 3px solid rgba(255, 255, 255, 0.45);
+box-shadow: 0 14px 26px -6px rgba(91, 92, 230, 0.42), inset 4px 5px 10px rgba(255, 255, 255, 0.42), inset -5px -7px 12px rgba(49, 46, 129, 0.38);
+}
+.clay-btn-primary:active {
+transform: translateY(2px) scale(0.97);
+box-shadow: 0 6px 14px -4px rgba(91, 92, 230, 0.35), inset 3px 4px 8px rgba(255, 255, 255, 0.32), inset -6px -8px 14px rgba(49, 46, 129, 0.48);
+}
+.clay-btn-secondary {
+border: 3px solid rgba(255, 255, 255, 0.92);
+box-shadow: 0 14px 28px -8px rgba(91, 92, 230, 0.18), inset 5px 5px 12px rgba(255, 255, 255, 0.95), inset -6px -8px 14px rgba(165, 180, 252, 0.35);
+}
+.clay-btn-secondary:active {
+transform: translateY(2px) scale(0.97);
+box-shadow: 0 6px 14px -4px rgba(91, 92, 230, 0.15), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -7px -9px 16px rgba(165, 180, 252, 0.45);
+}
+.clay-tag-accent {
+border: 3px solid rgba(255, 255, 255, 0.9);
+box-shadow: 0 10px 20px -6px rgba(217, 119, 6, 0.22), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -4px -5px 10px rgba(245, 158, 11, 0.32);
+}
+.clay-icon-pill {
+border: 3px solid rgba(255, 255, 255, 0.9);
+box-shadow: 0 10px 18px -6px rgba(91, 92, 230, 0.18), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -4px -5px 10px rgba(165, 180, 252, 0.35);
+}
+@keyframes floatIdle {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-6px); }
+}
+.animate-float-idle {
+animation: floatIdle 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+.animate-float-idle { animation: none !important; }
+.squish-transition { transition: none !important; transform: none !important; }
+}
+</style>
+</head>
+<body class="bg-surface text-text font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<header class="w-full pt-5 px-5 lg:px-8">
+<div class="max-w-[1160px] mx-auto">
+<div data-component-id="navbar-capsule" data-component-type="navigation" data-component-variant="capsule" class="clay-card-white bg-surface-card rounded-full min-h-[68px] px-4 md:px-6 py-2.5 flex items-center justify-between gap-4">
+<a href="#top" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft rounded-full">
+<span class="clay-icon-pill w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center text-primary">
+<span class="material-symbols-rounded text-[22px]" aria-hidden="true">savings</span>
+</span>
+<span data-design-text-token="title" class="font-title text-title text-text">MonSave 怪獸存錢筒</span>
+</a>
+<nav aria-label="主導覽列" class="hidden lg:flex items-center gap-2">
+<a href="#features" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt transition-colors duration-squish-hover">養成任務</a>
+<a href="#features" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt transition-colors duration-squish-hover">儲蓄罐子</a>
+<a href="#safety" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt transition-colors duration-squish-hover">家長安心鎖</a>
+</nav>
+<div class="flex items-center gap-2 shrink-0">
+<button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="clay-btn-primary squish-transition hidden sm:inline-flex items-center justify-center h-[48px] px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft">
+<span data-design-text-token="label">領養小怪獸</span>
+</button>
+<button id="mobile-menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobile-menu-panel" class="lg:hidden clay-btn-secondary inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft">
+<span class="material-symbols-rounded text-[22px]" aria-hidden="true">menu</span>
+</button>
+</div>
+</div>
+<nav id="mobile-menu-panel" aria-label="手機版導覽選單" class="hidden lg:hidden mt-3 clay-card-white bg-surface-card rounded-md p-4 flex-col gap-2">
+<a href="#features" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt">養成任務</a>
+<a href="#features" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt">儲蓄罐子</a>
+<a href="#safety" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt">家長安心鎖</a>
+<button type="button" class="clay-btn-primary mt-1 inline-flex items-center justify-center h-[48px] px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label">
+<span data-design-text-token="label">領養小怪獸</span>
+</button>
+</nav>
+</div>
+</header>
+<main id="top" class="flex-1 w-full">
+<section class="w-full px-5 lg:px-8 pt-10 lg:pt-14 pb-[56px] lg:pb-[88px]">
+<div class="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-6">
+<span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="clay-tag-accent inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-soft text-text font-label text-label tabular-nums">
+<span class="material-symbols-rounded text-[18px] text-accent" aria-hidden="true">local_fire_department</span>
+<span data-design-text-token="label">今日連續記帳 +120 PT</span>
+</span>
+<h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display" class="font-display text-display-mobile lg:text-display text-text text-balance">三秒記帳餵怪獸，把零錢變成大夢想</h1>
+<p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body" class="font-body text-body text-text-muted text-pretty max-w-prose">不用看懂複雜的圓餅圖！完成每日儲蓄小目標，就能幫你的虛擬夥伴解鎖新造型與小屋家具。</p>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+<button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="clay-btn-primary squish-transition inline-flex items-center justify-center gap-2 h-[56px] px-6 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft">
+<span class="material-symbols-rounded text-[20px]" aria-hidden="true">auto_awesome</span>
+<span data-design-text-token="label">領養我的存錢怪獸</span>
+</button>
+<button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="clay-btn-secondary squish-transition inline-flex items-center justify-center gap-2 h-[56px] px-6 rounded-full bg-surface-card hover:bg-surface-alt text-primary hover:text-primary-hover font-label text-label hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft">
+<span class="material-symbols-rounded text-[20px]" aria-hidden="true">pets</span>
+<span data-design-text-token="label">看怪獸圖鑑</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-5 flex justify-center">
+<div class="clay-card-white bg-surface-card rounded-lg p-4 w-full max-w-[420px]">
+<img src="./monsave_monster.jpg" alt="MonSave 3D 黏土軟膠存錢小怪獸抱著夢想存錢罐與金幣" class="animate-float-idle w-full aspect-square object-cover rounded-md">
+</div>
+</div>
+</div>
+</section>
+<section id="features" class="w-full px-5 lg:px-8 pb-[56px] lg:pb-[88px]">
+<div class="max-w-[1160px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="clay-card-white squish-transition bg-surface-card text-text rounded-lg p-[28px] h-full flex flex-col gap-4 hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover">
+<div class="clay-icon-pill w-14 h-14 rounded-full bg-surface-alt flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-rounded text-[26px]" aria-hidden="true">mic</span>
+</div>
+<header>
+<h2 data-design-text-token="title" class="font-title text-title text-text tabular-nums">3 秒語音／貼圖記帳</h2>
+</header>
+<div>
+<p data-design-text-token="body" class="font-body text-body text-text-muted text-pretty">點兩下就記好今天的飲料錢，完全不費力</p>
+</div>
+</article>
+<article data-component-id="card-yellow" data-component-type="card" data-component-variant="elevated" class="clay-card-yellow squish-transition bg-surface-card-yellow text-text rounded-lg p-[28px] h-full flex flex-col gap-4 hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover">
+<div class="clay-icon-pill w-14 h-14 rounded-full bg-accent-soft flex items-center justify-center text-text shrink-0">
+<span class="material-symbols-rounded text-[26px]" aria-hidden="true">savings</span>
+</div>
+<header>
+<h2 data-design-text-token="title" class="font-title text-title text-text">夢想心願罐子</h2>
+</header>
+<div class="flex flex-col gap-4 flex-1 justify-between">
+<p data-design-text-token="body" class="font-body text-body text-text-muted text-pretty">想買 Switch 還是去畢業旅行？設定目標進度條看得到</p>
+<div class="w-full h-3.5 rounded-full bg-surface-card/80 p-0.5 overflow-hidden">
+<div class="h-full w-3/4 rounded-full bg-accent"></div>
+</div>
+</div>
+</article>
+<article data-component-id="card-pink" data-component-type="card" data-component-variant="elevated" class="clay-card-pink squish-transition bg-surface-card-pink text-text rounded-lg p-[28px] h-full flex flex-col gap-4 md:col-span-2 lg:col-span-1 hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover">
+<div class="clay-icon-pill w-14 h-14 rounded-full bg-surface-card flex items-center justify-center text-accent shrink-0">
+<span class="material-symbols-rounded text-[26px]" aria-hidden="true">emoji_events</span>
+</div>
+<header>
+<h2 data-design-text-token="title" class="font-title text-title text-text">好友存錢挑戰賽</h2>
+</header>
+<div>
+<p data-design-text-token="body" class="font-body text-body text-text-muted text-pretty tabular-nums">邀請同學一起 30 天不喝手搖飲挑戰，共同解鎖徽章</p>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer id="safety" class="w-full bg-surface-alt rounded-t-lg px-5 lg:px-8 py-8 mt-auto">
+<div class="max-w-[1160px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="inline-flex items-center gap-2.5 text-text-muted">
+<span class="material-symbols-rounded text-[20px] text-primary" aria-hidden="true">verified_user</span>
+<span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">不綁定銀行扣款，純手動趣味記帳最安心</span>
+</div>
+<span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">© 2026 MonSave Studio</span>
+</div>
+</footer>
+<script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var panel = document.getElementById('mobile-menu-panel');
+      if (!toggle || !panel) return;
+      toggle.addEventListener('click', function () {
+        var isHidden = panel.classList.contains('hidden');
+        if (isHidden) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+          toggle.setAttribute('aria-expanded', 'true');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body></html>

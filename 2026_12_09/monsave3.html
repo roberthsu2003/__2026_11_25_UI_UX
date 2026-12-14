@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家長安心鎖 — MonSave 怪獸存錢筒</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B5CE6',
+        'primary-hover': '#4848D1',
+        'on-primary': '#FFFFFF',
+        'accent': '#DB2777',
+        'accent-soft': '#FDE68A',
+        'surface': '#EEF2FF',
+        'surface-alt': '#E0E7FF',
+        'surface-card': '#FFFFFF',
+        'surface-card-yellow': '#FEF3C7',
+        'surface-card-pink': '#FCE7F3',
+        'text': '#2E2A4A',
+        'text-muted': '#5E5A7A',
+        'border': '#FFFFFF',
+        'border-soft': '#C7D2FE',
+        'danger': '#D81C45',
+      },
+      borderRadius: {
+        'sm': '16px',
+        'md': '24px',
+        'lg': '30px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '48px',
+        'section': '88px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['52px', { lineHeight: '1.2', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '40px', fontWeight: '800' }],
+        'headline': ['34px', { lineHeight: '1.3', fontWeight: '800' }],
+        'headline-mobile': ['26px', { lineHeight: '32px', fontWeight: '800' }],
+        'title': ['22px', { lineHeight: '1.35', fontWeight: '800' }],
+        'body': ['17px', { lineHeight: '1.7', fontWeight: '500' }],
+        'body-sm': ['15px', { lineHeight: '24px', fontWeight: '500' }],
+        'label': ['15px', { lineHeight: '1.35', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'squish-hover': '220ms',
+        'squish-active': '100ms',
+        'float-idle': '4000ms',
+      },
+      transitionDelay: {
+        'squish-hover': '0ms',
+        'squish-active': '0ms',
+        'float-idle': '0ms',
+      },
+      transitionTimingFunction: {
+        'squish-hover': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'squish-active': 'ease-out',
+        'float-idle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Noto+Sans+TC:wght@500;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+  <style>
+    .material-symbols-rounded {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html, body {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .clay-card-white {
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 18px 36px -8px rgba(91, 92, 230, 0.16), inset 6px 6px 14px rgba(255, 255, 255, 0.95), inset -8px -10px 18px rgba(165, 180, 252, 0.35);
+    }
+    .clay-card-yellow {
+      border: 3px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 36px -8px rgba(217, 119, 6, 0.16), inset 6px 6px 14px rgba(255, 255, 255, 0.9), inset -8px -10px 18px rgba(245, 158, 11, 0.28);
+    }
+    .clay-card-pink {
+      border: 3px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 36px -8px rgba(219, 39, 119, 0.15), inset 6px 6px 14px rgba(255, 255, 255, 0.9), inset -8px -10px 18px rgba(244, 114, 182, 0.28);
+    }
+    .clay-btn-primary {
+      border: 3px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 14px 26px -6px rgba(91, 92, 230, 0.42), inset 4px 5px 10px rgba(255, 255, 255, 0.42), inset -5px -7px 12px rgba(49, 46, 129, 0.38);
+    }
+    .clay-btn-primary:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 6px 14px -4px rgba(91, 92, 230, 0.35), inset 3px 4px 8px rgba(255, 255, 255, 0.32), inset -6px -8px 14px rgba(49, 46, 129, 0.48);
+    }
+    .clay-btn-secondary {
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 14px 28px -8px rgba(91, 92, 230, 0.18), inset 5px 5px 12px rgba(255, 255, 255, 0.95), inset -6px -8px 14px rgba(165, 180, 252, 0.35);
+    }
+    .clay-btn-secondary:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 6px 14px -4px rgba(91, 92, 230, 0.15), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -7px -9px 16px rgba(165, 180, 252, 0.45);
+    }
+    .clay-tag-accent {
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 20px -6px rgba(217, 119, 6, 0.22), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -4px -5px 10px rgba(245, 158, 11, 0.32);
+    }
+    .clay-icon-pill {
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 18px -6px rgba(91, 92, 230, 0.18), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -4px -5px 10px rgba(165, 180, 252, 0.35);
+    }
+    .clay-input {
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 4px 5px 10px rgba(165, 180, 252, 0.35), inset -3px -3px 8px rgba(255, 255, 255, 0.9);
+    }
+    .clay-input:focus {
+      outline: none;
+      box-shadow: inset 4px 5px 10px rgba(165, 180, 252, 0.35), 0 0 0 4px rgba(199, 210, 254, 0.7);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .squish-transition { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-text font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ① 膠囊導覽列（Header，與 MonSave 怪獸存錢筒一致） -->
+  <header class="w-full pt-5 px-5 lg:px-8">
+    <div class="max-w-[1160px] mx-auto">
+      <div data-component-id="navbar-capsule" data-component-type="navigation" data-component-variant="capsule" class="clay-card-white bg-surface-card rounded-full min-h-[68px] px-4 md:px-6 py-2.5 flex items-center justify-between gap-4">
+        <!-- 左側品牌名稱 -->
+        <a href="index.html" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft rounded-full">
+          <span class="clay-icon-pill w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center text-primary">
+            <span class="material-symbols-rounded text-[22px]" aria-hidden="true">savings</span>
+          </span>
+          <span data-design-text-token="title" class="font-title text-title text-text">MonSave 怪獸存錢筒</span>
+        </a>
+
+        <!-- 右側導覽連結（家長安心鎖為目前頁面） -->
+        <nav aria-label="主導覽列" class="hidden lg:flex items-center gap-2">
+          <a href="monsave1.html" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt transition-colors duration-squish-hover">養成任務</a>
+          <a href="monsave2.html" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt transition-colors duration-squish-hover">儲蓄罐子</a>
+          <a href="monsave3.html" aria-current="page" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-on-primary bg-primary">家長安心鎖</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="clay-btn-primary squish-transition hidden sm:inline-flex items-center justify-center h-[48px] px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft cursor-pointer">
+            <span data-design-text-token="label">領養小怪獸</span>
+          </button>
+
+          <!-- 手機版選單按鈕 -->
+          <button id="mobile-menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobile-menu-panel" class="lg:hidden clay-btn-secondary inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft cursor-pointer">
+            <span class="material-symbols-rounded text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版展開選單 -->
+      <nav id="mobile-menu-panel" aria-label="手機版導覽選單" class="hidden lg:hidden mt-3 clay-card-white bg-surface-card rounded-md p-4 flex-col gap-2">
+        <a href="monsave1.html" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt">養成任務</a>
+        <a href="monsave2.html" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt">儲蓄罐子</a>
+        <a href="monsave3.html" aria-current="page" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-on-primary bg-primary">家長安心鎖</a>
+        <button type="button" class="clay-btn-primary mt-1 inline-flex items-center justify-center h-[48px] px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label cursor-pointer">
+          <span data-design-text-token="label">領養小怪獸</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 w-full">
+
+    <!-- ② 家長安心鎖總覽 -->
+    <section class="w-full px-5 lg:px-8 pt-10 lg:pt-12 pb-10 lg:pb-12">
+      <div class="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-5">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="clay-tag-accent inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-soft text-text font-label text-label">
+            <span class="material-symbols-rounded text-[18px] text-accent" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label">純手動記帳模式 • 零銀行綁定風險</span>
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display" class="font-display text-display-mobile lg:text-headline text-text text-balance">家長安心鎖與守護設定</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body" class="font-body text-body text-text-muted text-pretty max-w-prose">MonSave 不會要求綁定任何金融帳戶或信用卡，家長可透過守護密碼管理零用錢目標、消費上限提醒與每週成長週報。</p>
+        </div>
+
+        <!-- 右側 5 欄：守護鎖定狀態卡 -->
+        <div class="lg:col-span-5">
+          <div class="clay-card-white bg-surface-card rounded-lg p-6 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span id="lock-icon-pill" class="clay-icon-pill w-14 h-14 rounded-full bg-surface-alt flex items-center justify-center text-primary shrink-0">
+                <span id="lock-icon" class="material-symbols-rounded text-[28px]" aria-hidden="true">lock</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <span id="lock-status-title" class="font-title text-title text-text">守護鎖：已開啟</span>
+                <span class="font-body text-body-sm text-text-muted">已綁定孩子：麻糬小主人</span>
+              </div>
+            </div>
+            <button id="toggle-master-lock" type="button" class="clay-btn-primary squish-transition inline-flex items-center justify-center h-[48px] px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label shrink-0 cursor-pointer">
+              <span id="lock-btn-label">暫時解鎖</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 三大安心守護保證卡片 -->
+    <section class="w-full px-5 lg:px-8 pb-12">
+      <div class="max-w-[1160px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- 卡片 1（純白）：零銀行綁定保證 -->
+        <article class="clay-card-white bg-surface-card text-text rounded-lg p-[28px] h-full flex flex-col gap-4">
+          <div class="clay-icon-pill w-14 h-14 rounded-full bg-surface-alt flex items-center justify-center text-primary shrink-0">
+            <span class="material-symbols-rounded text-[26px]" aria-hidden="true">shield_lock</span>
+          </div>
+          <header>
+            <h2 class="font-title text-title text-text">零銀行綁定保證</h2>
+          </header>
+          <p class="font-body text-body text-text-muted text-pretty">不串接銀行扣款、不儲存金融卡號，所有記帳與存錢進度皆為純手動趣味紀錄。</p>
+        </article>
+
+        <!-- 卡片 2（淡黃）：每日花費提醒線 -->
+        <article class="clay-card-yellow bg-surface-card-yellow text-text rounded-lg p-[28px] h-full flex flex-col gap-4">
+          <div class="clay-icon-pill w-14 h-14 rounded-full bg-accent-soft flex items-center justify-center text-text shrink-0">
+            <span class="material-symbols-rounded text-[26px]" aria-hidden="true">notifications_active</span>
+          </div>
+          <header>
+            <h2 class="font-title text-title text-text">每日花費提醒線</h2>
+          </header>
+          <p class="font-body text-body text-text-muted text-pretty tabular-nums">當單日飲料或零食紀錄超過 NT$ 150 時，小怪獸會溫柔提醒注意預算。</p>
+        </article>
+
+        <!-- 卡片 3（淡粉）：每週存錢成長週報 -->
+        <article class="clay-card-pink bg-surface-card-pink text-text rounded-lg p-[28px] h-full flex flex-col gap-4 md:col-span-2 lg:col-span-1">
+          <div class="clay-icon-pill w-14 h-14 rounded-full bg-surface-card flex items-center justify-center text-accent shrink-0">
+            <span class="material-symbols-rounded text-[26px]" aria-hidden="true">summarize</span>
+          </div>
+          <header>
+            <h2 class="font-title text-title text-text">每週成長週報</h2>
+          </header>
+          <p class="font-body text-body text-text-muted text-pretty">每週日自動彙整連續記帳天數與心願罐進度，讓親子一起慶祝達成的小目標。</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ④ 守護規則開關 & 家長常見問答 -->
+    <section id="safety-controls" class="w-full px-5 lg:px-8 pb-[56px] lg:pb-[88px]">
+      <div class="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- 左側 6 欄：守護開關與 4 位數 PIN 碼 -->
+        <div class="lg:col-span-6 clay-card-white bg-surface-card rounded-lg p-[28px] flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <span class="clay-icon-pill w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center text-primary">
+              <span class="material-symbols-rounded text-[20px]" aria-hidden="true">tune</span>
+            </span>
+            <h2 class="font-title text-title text-text">家長守護控制項目</h2>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <button type="button" class="rule-toggle flex items-center justify-between gap-3 px-4 py-3.5 rounded-sm bg-surface-alt/70 text-left cursor-pointer" data-enabled="true">
+              <span class="font-body text-body-sm text-text">禁止孩子自行刪除心願罐子</span>
+              <span class="rule-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">已開啟</span>
+            </button>
+            <button type="button" class="rule-toggle flex items-center justify-between gap-3 px-4 py-3.5 rounded-sm bg-surface-alt/70 text-left cursor-pointer" data-enabled="true">
+              <span class="font-body text-body-sm text-text tabular-nums">單日花費超過 NT$ 150 溫馨提醒</span>
+              <span class="rule-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">已開啟</span>
+            </button>
+            <button type="button" class="rule-toggle flex items-center justify-between gap-3 px-4 py-3.5 rounded-sm bg-surface-alt/70 text-left cursor-pointer" data-enabled="true">
+              <span class="font-body text-body-sm text-text">每週日寄送怪獸成長週報</span>
+              <span class="rule-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">已開啟</span>
+            </button>
+          </div>
+
+          <form id="pin-form" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3 pt-2">
+            <label class="flex-1 flex flex-col gap-2">
+              <span class="font-label text-label text-text">家長 4 位數守護密碼（PIN）</span>
+              <input id="pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="輸入 4 位數字，例如 2026" class="clay-input h-[52px] px-4 rounded-sm bg-surface-card text-body text-text placeholder:text-text-muted tabular-nums">
+            </label>
+            <button type="submit" class="clay-btn-primary squish-transition inline-flex items-center justify-center h-[52px] px-6 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label shrink-0 cursor-pointer">
+              <span id="pin-save-text">更新密碼</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- 右側 6 欄：家長安心 FAQ -->
+        <div class="lg:col-span-6 clay-card-white bg-surface-card rounded-lg p-[28px] flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <span class="clay-icon-pill w-10 h-10 rounded-full bg-accent-soft flex items-center justify-center text-text">
+              <span class="material-symbols-rounded text-[20px]" aria-hidden="true">help</span>
+            </span>
+            <h2 class="font-title text-title text-text">家長常見安心問答</h2>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="px-4 py-3.5 rounded-sm bg-surface-alt/60">
+              <h3 class="font-label text-label text-text">孩子會不會不小心花到真錢或刷卡？</h3>
+              <p class="font-body text-body-sm text-text-muted mt-1">完全不會！MonSave 沒有任何金流串接與內購扣款機制，所有金額都是紀錄練習。</p>
+            </div>
+            <div class="px-4 py-3.5 rounded-sm bg-surface-alt/60">
+              <h3 class="font-label text-label text-text">零用錢目標可以由家長協助設定嗎？</h3>
+              <p class="font-body text-body-sm text-text-muted mt-1">可以！輸入家長 4 位數守護密碼後，即可鎖定或調整孩子的心願罐目標金額。</p>
+            </div>
+            <div class="px-4 py-3.5 rounded-sm bg-surface-alt/60">
+              <h3 class="font-label text-label text-text">忘記家長守護密碼怎麼辦？</h3>
+              <p class="font-body text-body-sm text-text-muted mt-1">可透過註冊時綁定的家長電子信箱接收一鍵重設連結，安全又便利。</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ⑤ 頁尾（Footer，與 MonSave 怪獸存錢筒一致） -->
+  <footer id="safety" class="w-full bg-surface-alt rounded-t-lg px-5 lg:px-8 py-8 mt-auto">
+    <div class="max-w-[1160px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div class="inline-flex items-center gap-2.5 text-text-muted">
+        <span class="material-symbols-rounded text-[20px] text-primary" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">不綁定銀行扣款，純手動趣味記帳最安心</span>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">© 2026 MonSave Studio</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var panel = document.getElementById('mobile-menu-panel');
+      if (toggle && panel) {
+        toggle.addEventListener('click', function () {
+          var isHidden = panel.classList.contains('hidden');
+          if (isHidden) {
+            panel.classList.remove('hidden');
+            panel.classList.add('flex');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            panel.classList.add('hidden');
+            panel.classList.remove('flex');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var masterBtn = document.getElementById('toggle-master-lock');
+      var lockTitle = document.getElementById('lock-status-title');
+      var lockBtnLabel = document.getElementById('lock-btn-label');
+      var lockIcon = document.getElementById('lock-icon');
+      var isLocked = true;
+      if (masterBtn) {
+        masterBtn.addEventListener('click', function () {
+          isLocked = !isLocked;
+          if (lockTitle) lockTitle.textContent = isLocked ? '守護鎖：已開啟' : '守護鎖：暫時解鎖';
+          if (lockBtnLabel) lockBtnLabel.textContent = isLocked ? '暫時解鎖' : '重新鎖定';
+          if (lockIcon) lockIcon.textContent = isLocked ? 'lock' : 'lock_open';
+        });
+      }
+
+      document.querySelectorAll('.rule-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var enabled = btn.getAttribute('data-enabled') === 'true';
+          var next = !enabled;
+          btn.setAttribute('data-enabled', String(next));
+          var pill = btn.querySelector('.rule-pill');
+          if (!pill) return;
+          if (next) {
+            pill.className = 'rule-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm';
+            pill.textContent = '已開啟';
+          } else {
+            pill.className = 'rule-pill px-3 py-1 rounded-full bg-surface-card text-text-muted font-label text-label-sm';
+            pill.textContent = '已關閉';
+          }
+        });
+      });
+
+      var pinForm = document.getElementById('pin-form');
+      var pinInput = document.getElementById('pin-input');
+      var pinSaveText = document.getElementById('pin-save-text');
+      if (pinForm && pinInput && pinSaveText) {
+        pinForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if ((pinInput.value || '').length === 4) {
+            pinSaveText.textContent = '已儲存';
+            pinInput.value = '';
+            setTimeout(function () {
+              pinSaveText.textContent = '更新密碼';
+            }, 1500);
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

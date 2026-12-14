@@ -1,0 +1,572 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonSave 怪獸存錢筒 — 遊戲化每日記帳與儲蓄任務</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config" data-stitch-original-src="d81a44daf595abdb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B5CE6',
+        'primary-hover': '#4848D1',
+        'on-primary': '#FFFFFF',
+        'accent': '#DB2777',
+        'accent-soft': '#FDE68A',
+        'surface': '#EEF2FF',
+        'surface-alt': '#E0E7FF',
+        'surface-card': '#FFFFFF',
+        'surface-card-yellow': '#FEF3C7',
+        'surface-card-pink': '#FCE7F3',
+        'text': '#2E2A4A',
+        'text-muted': '#5E5A7A',
+        'border': '#FFFFFF',
+        'border-soft': '#C7D2FE',
+        'danger': '#D81C45',
+      },
+      borderRadius: {
+        'sm': '16px',
+        'md': '24px',
+        'lg': '30px',
+        'full': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '48px',
+        'section': '88px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['52px', { lineHeight: '1.2', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '40px', fontWeight: '800' }],
+        'headline': ['34px', { lineHeight: '1.3', fontWeight: '800' }],
+        'headline-mobile': ['26px', { lineHeight: '32px', fontWeight: '800' }],
+        'title': ['22px', { lineHeight: '1.35', fontWeight: '800' }],
+        'body': ['17px', { lineHeight: '1.7', fontWeight: '500' }],
+        'body-sm': ['15px', { lineHeight: '24px', fontWeight: '500' }],
+        'label': ['15px', { lineHeight: '1.35', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'squish-hover': '220ms',
+        'squish-active': '100ms',
+        'float-idle': '4000ms',
+      },
+      transitionDelay: {
+        'squish-hover': '0ms',
+        'squish-active': '0ms',
+        'float-idle': '0ms',
+      },
+      transitionTimingFunction: {
+        'squish-hover': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'squish-active': 'ease-out',
+        'float-idle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Noto+Sans+TC:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+<style>
+.material-symbols-rounded {
+display: inline-block;
+width: 1em;
+height: 1em;
+line-height: 1 !important;
+box-sizing: content-box;
+overflow: hidden;
+white-space: nowrap;
+direction: ltr;
+vertical-align: middle;
+}
+body {
+font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+}
+.tabular-nums {
+font-variant-numeric: tabular-nums;
+}
+.clay-card-white {
+border: 3px solid rgba(255, 255, 255, 0.92);
+box-shadow: 0 18px 36px -8px rgba(91, 92, 230, 0.16), inset 6px 6px 14px rgba(255, 255, 255, 0.95), inset -8px -10px 18px rgba(165, 180, 252, 0.35);
+}
+.clay-card-yellow {
+border: 3px solid rgba(255, 255, 255, 0.88);
+box-shadow: 0 18px 36px -8px rgba(217, 119, 6, 0.16), inset 6px 6px 14px rgba(255, 255, 255, 0.9), inset -8px -10px 18px rgba(245, 158, 11, 0.28);
+}
+.clay-card-pink {
+border: 3px solid rgba(255, 255, 255, 0.88);
+box-shadow: 0 18px 36px -8px rgba(219, 39, 119, 0.15), inset 6px 6px 14px rgba(255, 255, 255, 0.9), inset -8px -10px 18px rgba(244, 114, 182, 0.28);
+}
+.clay-btn-primary {
+border: 3px solid rgba(255, 255, 255, 0.45);
+box-shadow: 0 14px 26px -6px rgba(91, 92, 230, 0.42), inset 4px 5px 10px rgba(255, 255, 255, 0.42), inset -5px -7px 12px rgba(49, 46, 129, 0.38);
+}
+.clay-btn-primary:active {
+transform: translateY(2px) scale(0.97);
+box-shadow: 0 6px 14px -4px rgba(91, 92, 230, 0.35), inset 3px 4px 8px rgba(255, 255, 255, 0.32), inset -6px -8px 14px rgba(49, 46, 129, 0.48);
+}
+.clay-btn-secondary {
+border: 3px solid rgba(255, 255, 255, 0.92);
+box-shadow: 0 14px 28px -8px rgba(91, 92, 230, 0.18), inset 5px 5px 12px rgba(255, 255, 255, 0.95), inset -6px -8px 14px rgba(165, 180, 252, 0.35);
+}
+.clay-btn-secondary:active {
+transform: translateY(2px) scale(0.97);
+box-shadow: 0 6px 14px -4px rgba(91, 92, 230, 0.15), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -7px -9px 16px rgba(165, 180, 252, 0.45);
+}
+.clay-tag-accent {
+border: 3px solid rgba(255, 255, 255, 0.9);
+box-shadow: 0 10px 20px -6px rgba(217, 119, 6, 0.22), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -4px -5px 10px rgba(245, 158, 11, 0.32);
+}
+.clay-icon-pill {
+border: 3px solid rgba(255, 255, 255, 0.9);
+box-shadow: 0 10px 18px -6px rgba(91, 92, 230, 0.18), inset 3px 4px 8px rgba(255, 255, 255, 0.85), inset -4px -5px 10px rgba(165, 180, 252, 0.35);
+}
+@keyframes floatIdle {
+0%, 100% { transform: translateY(0px); }
+50% { transform: translateY(-6px); }
+}
+.animate-float-idle {
+animation: floatIdle 4s ease-in-out infinite;
+}
+.menu-toggle-btn {
+position: relative;
+overflow: visible;
+transition:
+  transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+  background 0.35s ease,
+  color 0.3s ease,
+  box-shadow 0.35s ease,
+  border-color 0.3s ease;
+}
+.menu-toggle-btn[aria-expanded="false"]:hover {
+transform: translateY(-2px) scale(1.08);
+}
+.menu-toggle-btn[aria-expanded="true"] {
+background: linear-gradient(135deg, #5B5CE6 0%, #DB2777 100%);
+color: #FFFFFF;
+border-color: rgba(255, 255, 255, 0.55);
+box-shadow: 0 14px 28px -6px rgba(219, 39, 119, 0.42), inset 4px 5px 10px rgba(255, 255, 255, 0.42), inset -5px -7px 12px rgba(91, 92, 230, 0.35);
+}
+@keyframes clayJellyPop {
+0% { transform: scale(1); }
+28% { transform: scale(0.84, 1.14); }
+58% { transform: scale(1.12, 0.9); }
+80% { transform: scale(0.97, 1.03); }
+100% { transform: scale(1); }
+}
+.menu-toggle-btn.is-bursting {
+animation: clayJellyPop 440ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hamburger-box {
+position: relative;
+width: 20px;
+height: 16px;
+display: block;
+pointer-events: none;
+transition: transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hamburger-bar {
+position: absolute;
+left: 0;
+top: calc(50% - 1.375px);
+width: 20px;
+height: 2.75px;
+border-radius: 999px;
+background-color: currentColor;
+transform-origin: center;
+transition:
+  transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+  opacity 0.22s ease,
+  background-color 0.28s ease;
+}
+.hamburger-bar.bar-top { transform: translateY(-5.5px); }
+.hamburger-bar.bar-mid { transform: translateY(0); }
+.hamburger-bar.bar-bot { transform: translateY(5.5px); }
+#mobile-menu-toggle[aria-expanded="false"]:hover .hamburger-bar.bar-top {
+transform: translateY(-6.5px) scaleX(0.84);
+}
+#mobile-menu-toggle[aria-expanded="false"]:hover .hamburger-bar.bar-mid {
+transform: translateX(2px) scaleX(1.06);
+background-color: #DB2777;
+}
+#mobile-menu-toggle[aria-expanded="false"]:hover .hamburger-bar.bar-bot {
+transform: translateY(6.5px) scaleX(0.72);
+}
+#mobile-menu-toggle[aria-expanded="true"] .hamburger-box {
+transform: rotate(180deg) scale(1.05);
+}
+#mobile-menu-toggle[aria-expanded="true"] .hamburger-bar.bar-top {
+transform: translateY(0) rotate(45deg);
+}
+#mobile-menu-toggle[aria-expanded="true"] .hamburger-bar.bar-mid {
+transform: scaleX(0) rotate(90deg);
+opacity: 0;
+}
+#mobile-menu-toggle[aria-expanded="true"] .hamburger-bar.bar-bot {
+transform: translateY(0) rotate(-45deg);
+}
+.menu-burst {
+position: absolute;
+inset: 0;
+pointer-events: none;
+}
+.menu-burst-ring {
+position: absolute;
+inset: -2px;
+border-radius: 999px;
+border: 2.5px solid #DB2777;
+opacity: 0;
+}
+@keyframes burstRing {
+0% { transform: scale(0.85); opacity: 0.9; }
+100% { transform: scale(1.85); opacity: 0; }
+}
+.menu-toggle-btn.is-bursting .menu-burst-ring {
+animation: burstRing 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.menu-spark {
+position: absolute;
+left: 50%;
+top: 50%;
+width: 6px;
+height: 6px;
+margin-left: -3px;
+margin-top: -3px;
+border-radius: 2px;
+opacity: 0;
+}
+.menu-spark-1 { --sx: -24px; --sy: -22px; background-color: #FDE68A; }
+.menu-spark-2 { --sx: 24px; --sy: -20px; background-color: #DB2777; }
+.menu-spark-3 { --sx: -22px; --sy: 22px; background-color: #5B5CE6; }
+.menu-spark-4 { --sx: 24px; --sy: 20px; background-color: #F472B6; }
+@keyframes burstSpark {
+0% { transform: translate(0, 0) rotate(0deg) scale(0.5); opacity: 1; }
+55% { opacity: 1; }
+100% { transform: translate(var(--sx), var(--sy)) rotate(180deg) scale(0.4); opacity: 0; }
+}
+.menu-toggle-btn.is-bursting .menu-spark {
+animation: burstSpark 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#mobile-menu-panel {
+display: flex;
+opacity: 1;
+transform: translateY(0) scale(1);
+transform-origin: top right;
+transition:
+  display 0.34s,
+  opacity 0.34s cubic-bezier(0.34, 1.56, 0.64, 1),
+  transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+transition-behavior: allow-discrete;
+}
+@starting-style {
+#mobile-menu-panel {
+opacity: 0;
+transform: translateY(-12px) scale(0.94);
+}
+}
+#mobile-menu-panel:where([hidden], [data-closing]) {
+opacity: 0;
+transform: translateY(-10px) scale(0.96);
+}
+#mobile-menu-panel[hidden] {
+display: none;
+}
+@media (min-width: 1024px) {
+#mobile-menu-panel {
+display: none;
+}
+}
+#mobile-menu-panel > * {
+opacity: 1;
+transform: translateY(0);
+transition:
+  opacity 0.28s ease,
+  transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#mobile-menu-panel > *:nth-child(1) { transition-delay: 40ms; }
+#mobile-menu-panel > *:nth-child(2) { transition-delay: 85ms; }
+#mobile-menu-panel > *:nth-child(3) { transition-delay: 130ms; }
+#mobile-menu-panel > *:nth-child(4) { transition-delay: 175ms; }
+@starting-style {
+#mobile-menu-panel > * {
+opacity: 0;
+transform: translateY(-8px);
+}
+}
+#mobile-menu-panel:where([hidden], [data-closing]) > * {
+opacity: 0;
+transform: translateY(-8px);
+transition-delay: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+.animate-float-idle { animation: none !important; }
+.squish-transition { transition: none !important; transform: none !important; }
+.menu-toggle-btn,
+.menu-toggle-btn[aria-expanded="false"]:hover,
+.hamburger-box,
+.hamburger-bar {
+transition-property: color, background, border-color, box-shadow, opacity !important;
+transition-duration: 0.15s !important;
+}
+.menu-toggle-btn[aria-expanded="false"]:hover {
+transform: none;
+}
+.menu-toggle-btn.is-bursting,
+.menu-toggle-btn.is-bursting .menu-burst-ring,
+.menu-toggle-btn.is-bursting .menu-spark {
+animation: none !important;
+}
+#mobile-menu-toggle[aria-expanded="true"] .hamburger-box {
+transform: scale(1);
+}
+#mobile-menu-panel,
+#mobile-menu-panel > * {
+transform: none !important;
+transition-duration: 0.1s !important;
+transition-delay: 0ms !important;
+}
+@starting-style {
+#mobile-menu-panel,
+#mobile-menu-panel > * {
+transform: none !important;
+}
+}
+#mobile-menu-panel:where([hidden], [data-closing]),
+#mobile-menu-panel:where([hidden], [data-closing]) > * {
+transform: none !important;
+}
+}
+</style>
+</head>
+<body class="bg-surface text-text font-body min-h-screen flex flex-col">
+<header class="w-full pt-5 px-5 lg:px-8">
+<div class="max-w-[1160px] mx-auto">
+<div data-component-id="navbar-capsule" data-component-type="navigation" data-component-variant="capsule" class="clay-card-white bg-surface-card rounded-full min-h-[68px] px-4 md:px-6 py-2.5 flex items-center justify-between gap-4">
+<a href="index.html" aria-current="page" class="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft rounded-full">
+<span class="clay-icon-pill w-10 h-10 rounded-full bg-surface-alt flex items-center justify-center text-primary">
+<span class="material-symbols-rounded text-[22px]" aria-hidden="true">savings</span>
+</span>
+<span data-design-text-token="title" class="font-title text-title text-text">MonSave 怪獸存錢筒</span>
+</a>
+<nav aria-label="主導覽列" class="hidden lg:flex items-center gap-2">
+<a href="monsave1.html" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt transition-colors duration-squish-hover">養成任務</a>
+<a href="monsave2.html" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt transition-colors duration-squish-hover">儲蓄罐子</a>
+<a href="monsave3.html" data-design-text-token="label" class="px-4 py-2 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt transition-colors duration-squish-hover">家長安心鎖</a>
+</nav>
+<div class="flex items-center gap-2 shrink-0">
+<button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="clay-btn-primary squish-transition hidden sm:inline-flex items-center justify-center h-[48px] px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft">
+<span data-design-text-token="label">領養小怪獸</span>
+</button>
+<button id="mobile-menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobile-menu-panel" class="lg:hidden clay-btn-secondary menu-toggle-btn relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft">
+<span class="menu-burst" aria-hidden="true">
+<span class="menu-burst-ring"></span>
+<span class="menu-spark menu-spark-1"></span>
+<span class="menu-spark menu-spark-2"></span>
+<span class="menu-spark menu-spark-3"></span>
+<span class="menu-spark menu-spark-4"></span>
+</span>
+<span class="hamburger-box" aria-hidden="true">
+<span class="hamburger-bar bar-top"></span>
+<span class="hamburger-bar bar-mid"></span>
+<span class="hamburger-bar bar-bot"></span>
+</span>
+</button>
+</div>
+</div>
+<nav id="mobile-menu-panel" hidden aria-label="手機版導覽選單" class="lg:hidden mt-3 clay-card-white bg-surface-card rounded-md p-4 flex-col gap-2">
+<a href="monsave1.html" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt">養成任務</a>
+<a href="monsave2.html" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt">儲蓄罐子</a>
+<a href="monsave3.html" data-design-text-token="label" class="px-4 py-2.5 rounded-full font-label text-label text-text hover:text-primary hover:bg-surface-alt">家長安心鎖</a>
+<button type="button" class="clay-btn-primary mt-1 inline-flex items-center justify-center h-[48px] px-5 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label">
+<span data-design-text-token="label">領養小怪獸</span>
+</button>
+</nav>
+</div>
+</header>
+<main id="top" class="flex-1 w-full">
+<section class="w-full px-5 lg:px-8 pt-10 lg:pt-14 pb-[56px] lg:pb-[88px]">
+<div class="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left gap-6">
+<span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="clay-tag-accent inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-soft text-text font-label text-label tabular-nums">
+<span class="material-symbols-rounded text-[18px] text-accent" aria-hidden="true">local_fire_department</span>
+<span data-design-text-token="label">今日連續記帳 +120 PT</span>
+</span>
+<h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display" class="font-display text-display-mobile lg:text-display text-text text-balance">叮咚！投進一塊零錢，把小怪獸餵成圓滾滾夢想！</h1>
+<p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body" class="font-body text-body text-text-muted text-pretty max-w-prose">不用看懂複雜的圓餅圖！完成每日儲蓄小目標，就能幫你的虛擬夥伴解鎖新造型與小屋家具。</p>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+<button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="clay-btn-primary squish-transition inline-flex items-center justify-center gap-2 h-[56px] px-6 rounded-full bg-primary hover:bg-primary-hover text-on-primary font-label text-label hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft">
+<span class="material-symbols-rounded text-[20px]" aria-hidden="true">auto_awesome</span>
+<span data-design-text-token="label">領養我的存錢怪獸</span>
+</button>
+<button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="clay-btn-secondary squish-transition inline-flex items-center justify-center gap-2 h-[56px] px-6 rounded-full bg-surface-card hover:bg-surface-alt text-primary hover:text-primary-hover font-label text-label hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-border-soft">
+<span class="material-symbols-rounded text-[20px]" aria-hidden="true">pets</span>
+<span data-design-text-token="label">看怪獸圖鑑</span>
+</button>
+</div>
+</div>
+<div class="lg:col-span-5 flex justify-center">
+<div class="clay-card-white bg-surface-card rounded-lg p-4 w-full max-w-[420px]">
+<img src="data:image/webp;base64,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" alt="MonSave 3D 黏土軟膠存錢小怪獸抱著金幣" class="animate-float-idle w-full aspect-square object-cover rounded-md">
+</div>
+</div>
+</div>
+</section>
+<section id="features" class="w-full px-5 lg:px-8 pb-[56px] lg:pb-[88px]">
+<div class="max-w-[1160px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="clay-card-white squish-transition bg-surface-card text-text rounded-lg p-[28px] h-full flex flex-col gap-4 hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover">
+<div class="clay-icon-pill w-14 h-14 rounded-full bg-surface-alt flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-rounded text-[26px]" aria-hidden="true">mic</span>
+</div>
+<header>
+<h2 data-design-text-token="title" class="font-title text-title text-text tabular-nums">3 秒語音／貼圖記帳</h2>
+</header>
+<div>
+<p data-design-text-token="body" class="font-body text-body text-text-muted text-pretty">點兩下就記好今天的飲料錢，完全不費力</p>
+</div>
+</article>
+<article data-component-id="card-yellow" data-component-type="card" data-component-variant="elevated" class="clay-card-yellow squish-transition bg-surface-card-yellow text-text rounded-lg p-[28px] h-full flex flex-col gap-4 hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover">
+<div class="clay-icon-pill w-14 h-14 rounded-full bg-accent-soft flex items-center justify-center text-text shrink-0">
+<span class="material-symbols-rounded text-[26px]" aria-hidden="true">savings</span>
+</div>
+<header>
+<h2 data-design-text-token="title" class="font-title text-title text-text">夢想心願罐子</h2>
+</header>
+<div class="flex flex-col gap-4 flex-1 justify-between">
+<p data-design-text-token="body" class="font-body text-body text-text-muted text-pretty">想買 Switch 還是去畢業旅行？設定目標進度條看得到</p>
+<div class="w-full h-3.5 rounded-full bg-surface-card/80 p-0.5 overflow-hidden">
+<div class="h-full w-3/4 rounded-full bg-accent"></div>
+</div>
+</div>
+</article>
+<article data-component-id="card-pink" data-component-type="card" data-component-variant="elevated" class="clay-card-pink squish-transition bg-surface-card-pink text-text rounded-lg p-[28px] h-full flex flex-col gap-4 md:col-span-2 lg:col-span-1 hover:-translate-y-1 hover:scale-[1.01] transition-transform duration-squish-hover ease-squish-hover">
+<div class="clay-icon-pill w-14 h-14 rounded-full bg-surface-card flex items-center justify-center text-accent shrink-0">
+<span class="material-symbols-rounded text-[26px]" aria-hidden="true">emoji_events</span>
+</div>
+<header>
+<h2 data-design-text-token="title" class="font-title text-title text-text">好友存錢挑戰賽</h2>
+</header>
+<div>
+<p data-design-text-token="body" class="font-body text-body text-text-muted text-pretty tabular-nums">邀請同學一起 30 天不喝手搖飲挑戰，共同解鎖徽章</p>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer id="safety" class="w-full bg-surface-alt rounded-t-lg px-5 lg:px-8 py-8 mt-auto">
+<div class="max-w-[1160px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="inline-flex items-center gap-2.5 text-text-muted">
+<span class="material-symbols-rounded text-[20px] text-primary" aria-hidden="true">verified_user</span>
+<span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">不綁定銀行扣款，純手動趣味記帳最安心</span>
+</div>
+<span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">© 2026 MonSave Studio</span>
+</div>
+</footer>
+<script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var panel = document.getElementById('mobile-menu-panel');
+      if (!toggle || !panel) return;
+
+      var supportsDisplayTransition;
+      function canTransitionDisplay() {
+        if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+        if (!window.CSS || !window.CSS.supports || !window.CSS.supports('transition-behavior', 'allow-discrete') || !document.body) {
+          supportsDisplayTransition = false;
+          return false;
+        }
+        var probe = document.createElement('div');
+        probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+        document.body.appendChild(probe);
+        getComputedStyle(probe).display;
+        probe.style.display = 'none';
+        supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+        probe.remove();
+        return supportsDisplayTransition;
+      }
+
+      var burstTimer = null;
+      function triggerBurst() {
+        if (burstTimer) {
+          clearTimeout(burstTimer);
+        }
+        toggle.classList.remove('is-bursting');
+        void toggle.offsetWidth;
+        toggle.classList.add('is-bursting');
+        burstTimer = setTimeout(function () {
+          toggle.classList.remove('is-bursting');
+          burstTimer = null;
+        }, 580);
+      }
+
+      function openMenu() {
+        panel.removeAttribute('data-closing');
+        panel.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', '關閉導覽選單');
+        triggerBurst();
+      }
+
+      async function closeMenu(restoreFocus) {
+        if (panel.hidden && !panel.hasAttribute('data-closing')) return;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', '開啟導覽選單');
+        triggerBurst();
+        if (canTransitionDisplay()) {
+          panel.hidden = true;
+        } else {
+          panel.setAttribute('data-closing', '');
+          var animations = panel.getAnimations ? panel.getAnimations() : [];
+          if (animations.length > 0) {
+            await Promise.race([
+              Promise.allSettled(animations.map(function (a) { return a.finished; })),
+              new Promise(function (resolve) { setTimeout(resolve, 2000); })
+            ]);
+          }
+          if (panel.hasAttribute('data-closing')) {
+            panel.removeAttribute('data-closing');
+            panel.hidden = true;
+          }
+        }
+        if (restoreFocus) {
+          toggle.focus();
+        }
+      }
+
+      toggle.addEventListener('click', function () {
+        var isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        if (isExpanded) {
+          closeMenu(false);
+        } else {
+          openMenu();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          closeMenu(true);
+        }
+      });
+
+      panel.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          closeMenu(false);
+        });
+      });
+    })();
+  </script>
+</body></html>
