@@ -29,6 +29,6 @@ https://www.youtube.com/watch?v=1dSkrPU9A1I
 ---
 
 ## 2026_12_16_晚上
-https://meet.google.com/nur-kijv-jeb
+https://www.youtube.com/watch?v=iAv7T-aiRzk
 
 ---
